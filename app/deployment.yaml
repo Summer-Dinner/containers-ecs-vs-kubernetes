@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wk3k8s
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wk3k8s
+  template:
+    metadata:
+      labels:
+        app: wk3k8s
+    spec:
+      containers:
+        - name: wk3-flask-app
+          image: wk3k8s:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 10

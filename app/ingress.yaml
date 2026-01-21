@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wk3k8s-ingress
+spec:
+  rules:
+    - host: wk3k8s.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wk3k8s-service
+                port:
+                  number: 80
