@@ -71,8 +71,10 @@ In this architecture, we distinguish between two critical roles:
 ---
 
 ### Failure Injection & Observations
+**K8S**
 [View the K8S Configuration Details](./k8s/docs/k8s-failure-injection-labs.md)
 
+**ECS**
 [View the ECS Configuration Details](./ecs/docs/ecs-failure-injections.md)
 
 ---
